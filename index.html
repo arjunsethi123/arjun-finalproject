@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Asha Deep — Suiting, Shirting, Bedsheets &amp; Family Textiles | Varanasi</title>
+  <style>
+    :root {
+      --bg: #f6f2eb;
+      --surface: #ffffff;
+      --ink: #17191e;
+      --muted: #57534e;
+      --accent: #b4833e;
+      --accent-deep: #865d24;
+      --dark: #141821;
+      --border: #e5ded2;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --shadow: 0 14px 34px rgba(23, 25, 30, 0.07);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+
+    h1, h2, h3 {
+      font-family: Georgia, "Times New Roman", Times, serif;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(246, 242, 235, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 76px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .brand-name {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.22rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-deep);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+    }
+
+    .nav-cta {
+      background: var(--dark);
+      color: #ffffff !important;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-weight: 600 !important;
+    }
+
+    .menu-btn {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-size: 1.15rem;
+      cursor: pointer;
+      color: var(--ink);
+    }
+
+    /* Hero */
+    .hero {
+      background:
+        radial-gradient(circle at 84% 20%, rgba(224, 174, 102, 0.28), transparent 44%),
+        radial-gradient(circle at 15% 78%, rgba(146, 64, 14, 0.34), transparent 52%),
+        linear-gradient(155deg, #2b1d14 0%, #1a1412 55%, #12161f 100%);
+      color: #ffffff;
+      padding: 68px 0 112px;
+    }
+
+    .hero-kicker {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #e8c287;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.3rem, 6vw, 3.8rem);
+      line-height: 1.08;
+      max-width: 16ch;
+      margin-bottom: 18px;
+      color: #ffffff;
+    }
+
+    .hero p {
+      max-width: 58ch;
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 1.04rem;
+      margin-bottom: 28px;
+    }
+
+    .hero-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn-light {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #ffffff;
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 13px 22px;
+      border-radius: 999px;
+      transition: transform 0.15s ease, background-color 0.2s ease;
+    }
+
+    .btn-light:hover {
+      background: #f3efe8;
+      transform: translateY(-1px);
+    }
+
+    .btn-outline-light {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.94rem;
+      padding: 12px 20px;
+      border-radius: 999px;
+    }
+
+    /* Floating Quick Matcher */
+    .matcher-wrap {
+      margin-top: -68px;
+      padding-bottom: 20px;
+    }
+
+    .matcher-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .matcher-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .matcher-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+    }
+
+    .matcher-box label {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .matcher-box select {
+      width: 100%;
+      border: none;
+      background: transparent;
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .matcher-box select:focus {
+      outline: none;
+    }
+
+    .btn-dark {
+      width: 100%;
+      background: var(--dark);
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 14px 22px;
+      font-size: 0.96rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-dark:hover {
+      background: #222938;
+    }
+
+    .matcher-output {
+      margin-top: 12px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--accent-deep);
+    }
+
+    /* Sections */
+    section {
+      padding: 64px 0;
+    }
+
+    .sec-head {
+      margin-bottom: 28px;
+    }
+
+    .sec-kicker {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent-deep);
+      margin-bottom: 6px;
+    }
+
+    .sec-head h2 {
+      font-size: clamp(1.7rem, 3.6vw, 2.4rem);
+      margin-bottom: 8px;
+    }
+
+    .sec-head p {
+      color: var(--muted);
+      max-width: 64ch;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .filter-btn {
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--dark);
+      color: #ffffff;
+      border-color: var(--dark);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-deep);
+    }
+
+    .card h3 {
+      font-size: 1.18rem;
+      margin-top: 4px;
+      margin-bottom: 6px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .meta {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--ink);
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Palette Swatches */
+    .swatch {
+      height: 116px;
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      align-items: flex-end;
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: #ffffff;
+    }
+
+    .sw-suiting {
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+    }
+
+    .sw-cotton {
+      background: linear-gradient(135deg, #fafaf9, #e7e5e4);
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+
+    .sw-bedsheet {
+      background: linear-gradient(135deg, #dbeafe, #93c5fd);
+      color: #0f172a;
+    }
+
+    .sw-festive {
+      background: linear-gradient(135deg, #7c2d12, #451a03);
+    }
+
+    /* Story & Contact */
+    .story-panel {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .pillars {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+    }
+
+    .pillars li {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      font-size: 0.93rem;
+      color: var(--muted);
+    }
+
+    .pillars strong {
+      display: block;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+
+    .quote {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.02rem;
+      color: var(--ink);
+    }
+
+    .author {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 24px;
+    }
+
+    .info-card,
+    form {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow);
+    }
+
+    .info-list {
+      list-style: none;
+      display: grid;
+      gap: 14px;
+      margin-top: 14px;
+      font-size: 0.94rem;
+      color: var(--muted);
+    }
+
+    .info-list strong {
+      display: block;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink);
+    }
+
+    .info-list a {
+      color: var(--accent-deep);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    .status {
+      margin-top: 12px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--accent-deep);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 26px 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .footer-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    @media (max-width: 820px) {
+      .matcher-grid,
+      .story-panel,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .menu-btn {
+        display: inline-block;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 76px;
+        left: 0;
+        right: 0;
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 18px 20px;
+        gap: 14px;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-wrap">
+      <a href="#top" class="brand">
+        <span class="brand-name">Asha Deep</span>
+        <span class="brand-sub">Bombay Dyeing &amp; Multi-Brand Textiles</span>
+      </a>
+
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false">☰</button>
+
+      <nav>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#collections">Catalog</a></li>
+          <li><a href="#gallery">Weaves &amp; Linen</a></li>
+          <li><a href="#story">Family Story</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#contact" class="nav-cta">Visit &amp; Inquire →</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <p class="hero-kicker">Family-Run Showroom • Sunderpur, Varanasi</p>
+        <h1>Suiting, Shirting, Bedsheets &amp; Family Wardrobe</h1>
+        <p>
+          Asha Deep is our family-run textile showroom in Sunderpur—bringing together Bombay Dyeing and select multi-brand suiting, shirting, bedsheets, wedding &amp; gifting selections, and personal tailor-meterage guidance under one trusted roof.
+        </p>
+        <div class="hero-btns">
+          <a href="#collections" class="btn-light">Explore Catalog →</a>
+          <a href="#story" class="btn-outline-light">Our Family Story</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="container matcher-wrap">
+      <div class="matcher-card">
+        <div class="matcher-grid">
+          <div class="matcher-box">
+            <label for="pickRange">Collection Range</label>
+            <select id="pickRange">
+              <option value="Suiting & Shirting">Suiting &amp; Shirting</option>
+              <option value="Bedsheets & Home Linen">Bedsheets &amp; Home Linen</option>
+              <option value="Wedding & Family Gifting">Wedding &amp; Gifting Sets</option>
+            </select>
+          </div>
+
+          <div class="matcher-box">
+            <label for="pickNeed">Purpose</label>
+            <select id="pickNeed">
+              <option value="Daily Office & Home Comfort">Daily Office &amp; Home Comfort</option>
+              <option value="Wedding & Ceremonial">Wedding &amp; Ceremonial</option>
+              <option value="Festive & Household Gifting">Festive &amp; Household Gifting</option>
+            </select>
+          </div>
+
+          <div class="matcher-box">
+            <label for="pickHelp">Showroom Support</label>
+            <select id="pickHelp">
+              <option value="Tailor Meterage & Pairing">Tailor Meterage &amp; Pairing</option>
+              <option value="Multi-Brand Fabric Comparison">Multi-Brand Fabric Comparison</option>
+              <option value="Family & Gifting Selection">Family &amp; Gifting Selection</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="button" class="btn-dark" id="matchBtn">Find Showroom Match →</button>
+        <p class="matcher-output" id="matchOutput" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <section id="collections">
+      <div class="container">
+        <div class="sec-head">
+          <p class="sec-kicker">Wardrobe &amp; Home</p>
+          <h2>Fabrics, Bedsheets &amp; Showroom Specialties</h2>
+          <p>Filter across suiting, shirting, bedsheets, and wedding &amp; gifting options available at Asha Deep.</p>
+        </div>
+
+        <div class="filters" role="group" aria-label="Filter collections">
+          <button class="filter-btn active" data-filter="all">All Collections</button>
+          <button class="filter-btn" data-filter="suiting">Suiting</button>
+          <button class="filter-btn" data-filter="shirting">Shirting</button>
+          <button class="filter-btn" data-filter="bedsheets">Bedsheets &amp; Home</button>
+          <button class="filter-btn" data-filter="gifting">Wedding &amp; Gifting</button>
+        </div>
+
+        <div class="grid" id="catalogGrid">
+          <article class="card" data-category="suiting">
+            <div>
+              <span class="tag">Suiting</span>
+              <h3>Terry Rayon &amp; Worsted Suiting</h3>
+              <p>Smooth-draping suiting lengths from Bombay Dyeing and trusted mills in navy, charcoal, black, and classic formal shades.</p>
+            </div>
+            <div class="meta">Formals, Trousers &amp; Two-Piece Suits</div>
+          </article>
+
+          <article class="card" data-category="shirting">
+            <div>
+              <span class="tag">Shirting</span>
+              <h3>Pure Cotton &amp; Giza Formal Shirting</h3>
+              <p>Breathable cottons, crisp whites, micro-checks, and clean stripes suited for Varanasi weather and everyday wear.</p>
+            </div>
+            <div class="meta">Office Formals &amp; Daily Comfort</div>
+          </article>
+
+          <article class="card" data-category="shirting">
+            <div>
+              <span class="tag">Shirting</span>
+              <h3>Linen &amp; Cotton-Linen Blends</h3>
+              <p>Airy, textured fabrics offering natural drape and ease for warm days, travel, and smart-casual styling.</p>
+            </div>
+            <div class="meta">Daytime, Travel &amp; Smart Casuals</div>
+          </article>
+
+          <article class="card" data-category="bedsheets">
+            <div>
+              <span class="tag">Bedsheets &amp; Home</span>
+              <h3>Cotton &amp; Printed Bedsheets</h3>
+              <p>Soft, comfortable bedsheets in soothing prints, classic checks, and home-friendly weaves for everyday bedrooms and guest rooms.</p>
+            </div>
+            <div class="meta">Daily Home Comfort &amp; Bedroom Sets</div>
+          </article>
+
+          <article class="card" data-category="gifting">
+            <div>
+              <span class="tag">Wedding &amp; Gifting</span>
+              <h3>Ceremonial Suit Cuts, Bedsheets &amp; Gift Packs</h3>
+              <p>Coordinated suiting-shirting pairs, bedsheet sets, and gift-ready packs for weddings, housewarmings, and family celebrations.</p>
+            </div>
+            <div class="meta">Weddings, Housewarmings &amp; Gifting</div>
+          </article>
+
+          <article class="card" data-category="suiting">
+            <div>
+              <span class="tag">Suiting &amp; Family Service</span>
+              <h3>Festive Weaves &amp; Tailor Meterage Guidance</h3>
+              <p>Blazer and ceremonial cuts alongside personal guidance on exact tailor meterage, shade matching, and family shopping lists.</p>
+            </div>
+            <div class="meta">In-Store Assistance at Asha Deep</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <div class="container">
+        <div class="sec-head">
+          <p class="sec-kicker">Shades &amp; Textures</p>
+          <h2>Fabric &amp; Home Palettes</h2>
+          <p>Color moods across our suiting, shirting, bedsheet, and occasion shelves.</p>
+        </div>
+
+        <div class="grid">
+          <article class="card">
+            <div>
+              <div class="swatch sw-suiting">Navy &amp; Charcoal Suiting</div>
+              <span class="tag">Suiting</span>
+              <h3>Formal &amp; Evening Tones</h3>
+              <p>Structured dark shades for clean trouser creases and formal wear.</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <div class="swatch sw-cotton">Crisp White &amp; Pastels</div>
+              <span class="tag">Shirting</span>
+              <h3>Everyday Breathable Cottons</h3>
+              <p>Versatile cotton shirting shades for regular work and daily use.</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <div class="swatch sw-bedsheet">Soft Blue &amp; Calming Prints</div>
+              <span class="tag">Bedsheets &amp; Home</span>
+              <h3>Relaxed Bedroom Shades</h3>
+              <p>Soothing, inviting tones suited for everyday home comfort and gifting.</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <div class="swatch sw-festive">Rich Crimson &amp; Festive</div>
+              <span class="tag">Wedding &amp; Gifting</span>
+              <h3>Celebration &amp; Gifting Tones</h3>
+              <p>Rich occasion shades for weddings, festivals, and family milestones.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="story">
+      <div class="container">
+        <div class="sec-head">
+          <p class="sec-kicker">Our Family Business</p>
+          <h2>A Family Showroom Built Around Real Needs</h2>
+        </div>
+
+        <div class="story-panel">
+          <div>
+            <h3 style="font-size: 1.45rem; margin-bottom: 12px;">More Than a Single-Brand Outlet</h3>
+            <p style="color: var(--muted); margin-bottom: 12px;">
+              <strong>Asha Deep</strong> is our family-run business in Sunderpur, Varanasi (near Life Line Hospital, BHU–DLW Road / Lanka Road, Brij Enclave Colony, Nagwa). While Bombay Dyeing is part of our range, we are not a cookie-cutter corporate outlet—we offer multi-brand suiting and shirting, bedsheets, wedding &amp; gifting sets, and personal tailor-meterage guidance tailored to local families.
+            </p>
+            <p style="color: var(--muted);">
+              Because our family runs it directly, shoppers get honest recommendations, unhurried time to compare options, and dependable service for both everyday needs and family occasions.
+            </p>
+          </div>
+
+          <ul class="pillars">
+            <li>
+              <strong>Bombay Dyeing + Multi-Brand Range</strong>
+              Suiting, shirting, and bedsheets across Bombay Dyeing and trusted mill options.
+            </li>
+            <li>
+              <strong>Wedding, Gifting &amp; Tailor Support</strong>
+              Practical help with gift selections, ceremonial cuts, and exact tailor meterage.
+            </li>
+            <li>
+              <strong>Sunderpur, Varanasi Location</strong>
+              Conveniently located near Life Line Hospital along BHU–DLW / Lanka Road.
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="reviews">
+      <div class="container">
+        <div class="sec-head">
+          <p class="sec-kicker">Local Trust</p>
+          <h2>What Shoppers Say</h2>
+        </div>
+
+        <div class="grid">
+          <article class="card">
+            <p class="quote">“Unhurried personal help every time—great for formal shirting, suiting cuts, and everyday essentials.”</p>
+            <div class="author">Raghavendra Mishra • Regular Shopper</div>
+          </article>
+
+          <article class="card">
+            <p class="quote">“We picked up wedding fabrics, bedsheets, and gift sets smoothly at Asha Deep with clear guidance.”</p>
+            <div class="author">Ankit Verma • Wedding &amp; Home Buyer</div>
+          </article>
+
+          <article class="card">
+            <p class="quote">“Easy to visit in Sunderpur near Life Line Hospital, with reliable cottons and comfortable home picks.”</p>
+            <div class="author">Siddharth Tripathi • Local Customer</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="sec-head">
+          <p class="sec-kicker">Showroom &amp; Inquiries</p>
+          <h2>Visit Asha Deep in Sunderpur</h2>
+          <p>Call ahead or send an inquiry for suiting, shirting, bedsheets, family gifting, or showroom timings.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="info-card">
+            <h3 style="font-size: 1.25rem;">Showroom Details</h3>
+            <ul class="info-list">
+              <li>
+                <strong>Showroom Name</strong>
+                Asha Deep (Bombay Dyeing &amp; Multi-Brand Suiting–Shirting)
+              </li>
+              <li>
+                <strong>Address</strong>
+                Sunderpur (near Life Line Hospital, BHU–DLW Road / Lanka Road, Brij Enclave Colony, Nagwa), Varanasi, UP 221005
+              </li>
+              <li>
+                <strong>Phone</strong>
+                <a href="tel:+919935820641">+91 99358 20641</a>
+              </li>
+              <li>
+                <strong>Hours</strong>
+                Monday – Saturday: 10:30 AM – 8:30 PM
+              </li>
+            </ul>
+          </div>
+
+          <form id="inquiryForm" novalidate>
+            <div class="field">
+              <label for="name">Your Name</label>
+              <input id="name" name="name" type="text" placeholder="Enter your name" required />
+            </div>
+
+            <div class="field">
+              <label for="contactField">Phone or Email</label>
+              <input id="contactField" name="contactField" type="text" placeholder="e.g., +91 98XXX XXXXX" required />
+            </div>
+
+            <div class="field">
+              <label for="topic">Requirement</label>
+              <select id="topic" name="topic">
+                <option value="Suiting & Shirting">Suiting &amp; Shirting</option>
+                <option value="Bedsheets & Home Linen">Bedsheets &amp; Home Linen</option>
+                <option value="Wedding & Family Gifting">Wedding &amp; Family Gifting</option>
+                <option value="Showroom Visit & Meterage">Showroom Visit &amp; Meterage</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="notes">Notes</label>
+              <textarea id="notes" name="notes" rows="3" placeholder="Share fabric/bedsheet preference, occasion, or visit timing..."></textarea>
+            </div>
+
+            <button type="submit" class="btn-dark">Send Showroom Inquiry</button>
+            <p class="status" id="statusMsg" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-wrap">
+      <span>© <span id="year"></span> Asha Deep — Family Suiting, Shirting &amp; Textile Showroom, Sunderpur, Varanasi.</span>
+      <span>Bombay Dyeing &amp; Multi-Brand Range • +91 99358 20641</span>
+    </div>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+
+    menuBtn.addEventListener("click", () => {
+      const open = navLinks.classList.toggle("open");
+      menuBtn.setAttribute("aria-expanded", String(open));
+    });
+
+    navLinks.querySelectorAll("a").forEach((a) => {
+      a.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuBtn.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    const matchBtn = document.getElementById("matchBtn");
+    const matchOutput = document.getElementById("matchOutput");
+
+    matchBtn.addEventListener("click", () => {
+      const range = document.getElementById("pickRange").value;
+      const need = document.getElementById("pickNeed").value;
+      const help = document.getElementById("pickHelp").value;
+      matchOutput.textContent = `Available at Asha Deep: ${range} for ${need} — with ${help} (Mon–Sat, 10:30 AM – 8:30 PM, +91 99358 20641).`;
+    });
+
+    const filterBtns = document.querySelectorAll(".filter-btn");
+    const catalogCards = document.querySelectorAll("#catalogGrid .card");
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterBtns.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+
+        const filter = btn.dataset.filter;
+        catalogCards.forEach((card) => {
+          const match = filter === "all" || card.dataset.category === filter;
+          card.style.display = match ? "flex" : "none";
+        });
+      });
+    });
+
+    const inquiryForm = document.getElementById("inquiryForm");
+    const statusMsg = document.getElementById("statusMsg");
+
+    inquiryForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("name").value.trim();
+      const contact = document.getElementById("contactField").value.trim();
+
+      if (!name || !contact) {
+        statusMsg.textContent = "Please enter your name and phone number or email.";
+        return;
+      }
+
+      statusMsg.textContent = `Thank you, ${name}. Your inquiry regarding ${document.getElementById("topic").value} is noted for Asha Deep (+91 99358 20641).`;
+      inquiryForm.reset();
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
